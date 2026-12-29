@@ -63,7 +63,7 @@ Eski bir işçinin geç gelen sonucu, nesil numarası uyuşmadığı için yok s
 
 ### Kesme, PANIC ve Kapanış
 - **Normal kesme / kapanış:** `_disconnect_vpn()` → `XrayRunner.stop()` → `SystemProxyManager.disable()`. `shutdown_cleanup()` aynı işi idempotent yapar; `closeEvent`, `aboutToQuit`, `atexit`, `SIGINT/SIGTERM` ve `sys.excepthook` hepsi bunu çağırır. Program kendi kendine **başlangıçta çalışmaz** (autostart kaydı yoktur).
-- **🚨 PANIC (`MainWindow._panic()`):** Header'da Xray-core rozetinin solundaki acil durum butonu. Sırasıyla:
+- **PANIC (`MainWindow._panic()`):** Header'da Xray-core rozetinin solundaki acil durum butonu. Sırasıyla:
   1. Çalışan optimizer/onarım işlemini iptal eder, yalnızca bu uygulamanın açtığı geçici test Xray süreçlerini sonlandırır (`kill_all_test_processes()`) ve geçici dosyaları siler.
   2. Bağlantıyı keser ve `SystemProxyManager.emergency_clear()` ile yedeği geri yükler; yedek kaybolsa bile hâlâ `127.0.0.1:10809`'a işaret eden proxy ayarını kapatır.
   3. Çalışma zamanı `config.json` dosyasını siler.
@@ -80,7 +80,7 @@ Eski bir işçinin geç gelen sonucu, nesil numarası uyuşmadığı için yok s
   1. Bağlanırken okunan parmak izi `pinnedPeerCertSha256` olarak verilir (Allow Insecure açıkken).
   2. Alınamazsa `verifyPeerCertByName` yedeği kullanılır.
   3. Tüm TLS bağlantılarında JA3 parmak izi taklidi için varsayılan **`fingerprint: "chrome"` (uTLS)** aktiftir.
-- **TLS Fragmentation:** `proxy` outbound'u `sockopt.dialerProxy = fragment-out` ile, `freedom.fragment` (`tlshello`, **20–50 bayt**, **5–15 ms**) üzerinden geçirir. ClientHello parçalanarak SNI'ya bakan DPI/FortiGate cihazlarının okuması zorlaşır. Varsayılan **kapalı**; `🛠️ Onar & En İyi Ayarı Bul` DPI tespit ettiğinde otomatik dener ve gerekirse açar.
+- **TLS Fragmentation:** `proxy` outbound'u `sockopt.dialerProxy = fragment-out` ile, `freedom.fragment` (`tlshello`, **20–50 bayt**, **5–15 ms**) üzerinden geçirir. ClientHello parçalanarak SNI'ya bakan DPI/FortiGate cihazlarının okuması zorlaşır. Varsayılan **kapalı**; `Onar & En İyi Ayarı Bul` DPI tespit ettiğinde otomatik dener ve gerekirse açar.
 
 ### Sistem proxy (`proxy_manager.py`)
 | Platform | Yöntem |
@@ -93,7 +93,7 @@ Eski bir işçinin geç gelen sonucu, nesil numarası uyuşmadığı için yok s
 Bağlanmadan önceki değerler `proxy_backup.json`'a yazılır. Çökme sonrası bir sonraki açılışta `recover_stale_proxy()` yedeği bulursa geri yükler.
 **GPO / Yetki Kilidi Koruması:** Kurumsal bir bilgisayarda sistem proxy'si GPO/politika ile kilitliyse (`enable()` hata verirse) VPN tüneli **kapatılmaz**; yerel `127.0.0.1:10809` (HTTP) ve `127.0.0.1:10808` (SOCKS5) açık bırakılır ve kullanıcıya manuel tarayıcı proxy talimatı verilir.
 
-### Birleşik Akıllı Motor: `🛠️ Onar & En İyi Ayarı Bul` (`auto_repair.py`)
+### Birleşik Akıllı Motor: `Onar & En İyi Ayarı Bul` (`auto_repair.py`)
 Eski "Otomatik Onar" ve "En İyi Ayarları Bul" butonları tek bir akıllı motorda (`run_smart_repair_and_optimize`) birleştirilmiştir:
 1. **Sistem Sağlığı & İşletim Sistemine Özel Çözüm Komutları (`get_os_fix_command`):** Xray ikilisi, Linux `chmod +x` izni (otomatik düzeltir), saat sapması (>60 sn), yerel port çakışması ve internet kontrolünü yapar; sorun varsa Windows veya Debian 12 / Linux'a özel kopyalanabilir terminal komutunu doğrudan loga ve özet penceresine yazar.
 2. **Deep SSL Inspection (MITM) Dedektörü (`detect_corporate_ssl_mitm`):** Sunucu TLS sertifikasında `Fortinet`, `FortiGate`, `MEB`, `Zscaler`, `Palo Alto`, `Sophos` vb. araya giren kurum sertifikası imzası tespit ederse bunu açıkça teşhis eder ve TLS Fragmentation / Reality önerir.
