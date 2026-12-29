@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XrayShield VPN
+Comment=Kurumsal DPI/SNI Asma ve V2Ray/Xray Masaustu Istemcisi
+Exec=XrayShield-VPN
+Icon=xray-vpn-client
+Categories=Network;Security;
+Terminal=false

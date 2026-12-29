@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XrayShield Tek Tikla Lite
+Comment=Sifir bagimlilikli hafif XrayShield VPN Lite (Tkinter / Terminal)
+Exec=sh -c 'cd "$(dirname "%k")/.." && bash ./packaging/tek_tikla_lite.sh'
+Icon=network-vpn
+Categories=Network;Security;
+Terminal=true

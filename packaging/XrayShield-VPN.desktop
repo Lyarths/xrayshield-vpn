@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XrayShield VPN
+Comment=Kurumsal DPI/SNI Asma ve V2Ray/Xray Masaustu Istemcisi
+Exec=sh -c 'cd "$(dirname "%k")/.." && ./packaging/run_debian12.sh'
+Icon=network-vpn
+Categories=Network;Security;
+Terminal=false

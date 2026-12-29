@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XrayShield Kurulum (Debian 12)
+Comment=Gerekli Python/PyQt6 paketlerini kurar ve izinleri ayarlar
+Exec=sh -c 'cd "$(dirname "%k")/.." && bash ./packaging/kurulum_debian.sh'
+Icon=system-software-install
+Categories=System;
+Terminal=true

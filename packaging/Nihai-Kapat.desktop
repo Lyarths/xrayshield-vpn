@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XrayShield Nihai Kapat
+Comment=Acil durum: Xray sureclerini kapatir ve sistem proxy ayarlarini sifirlar
+Exec=sh -c 'cd "$(dirname "%k")/.." && bash ./packaging/nihaikapat.sh'
+Icon=process-stop
+Categories=System;
+Terminal=true

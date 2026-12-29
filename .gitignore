@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+bin/
+build/
+dist/
+*.log
+*.tmp
+profiles.json
+config.json
+proxy_backup.json
+settings.json
+packaging/nihaikapat.txt
+packaging/requirements.txt

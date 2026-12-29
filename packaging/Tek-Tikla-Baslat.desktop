@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XrayShield Tek Tikla Baslat
+Comment=Izinleri ayarlar, eksikse kurulumu yapar ve XrayShield VPN'i dogrudan acar
+Exec=sh -c 'cd "$(dirname "%k")/.." && bash ./packaging/tek_tikla_baslat.sh'
+Icon=network-vpn
+Categories=Network;Security;
+Terminal=true
